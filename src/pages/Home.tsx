@@ -1494,7 +1494,7 @@ export default function Home() {
     const base =
       (api as any)?.defaults?.baseURL ||
       import.meta.env.VITE_API_BASE ||
-      'http://localhost:8000'
+      'https://api.customeronboarding.clickconnectmedia.cloud'
 
     return `${String(base).replace(/\/$/, '')}${url.startsWith('/') ? '' : '/'}${url}`
   }
@@ -1671,47 +1671,47 @@ export default function Home() {
       }
 
       // optional flag for backend
-      fd.append('use_admin_signature', adminSignatureUrl ? 'true' : 'false')
+      //fd.append('use_admin_signature', adminSignatureUrl ? 'true' : 'false')
 
-      const res = await api.post('/api/applications/', fd, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      })
+      // const res = await api.post('/api/applications/', fd, {
+      //   headers: { 'Content-Type': 'multipart/form-data' },
+      // })
 
-      const out = res?.data
+      //const out = res?.data
       setSubmitted(true)
 
-      // Auto open PDF after submit
-      if (out?.pdf_url) {
-        window.open(absolutize(String(out.pdf_url)), '_blank')
-      }
+      // // Auto open PDF after submit
+      // if (out?.pdf_url) {
+      //   window.open(absolutize(String(out.pdf_url)), '_blank')
+      // }
     } catch (err: any) {
       const backendErr = err?.response?.data
       alert('Submit failed: ' + (backendErr ? JSON.stringify(backendErr) : err?.message || 'Unknown error'))
     }
   }
 
-  function handleDownload() {
-    const exportData = {
-      ...data,
-      authPanFront: data.authPanFront?.name ?? null,
-      authPanBack: data.authPanBack?.name ?? null,
-      authAadhaarFront: data.authAadhaarFront?.name ?? null,
-      authAadhaarBack: data.authAadhaarBack?.name ?? null,
-      applicantSignatureFile: data.applicantSignatureFile?.name ?? null,
-      companySignatureFile: data.companySignatureFile?.name ?? null,
-      adminSignatureUrl: adminSignatureUrl || null,
-    }
+  // function handleDownload() {
+  //   const exportData = {
+  //     ...data,
+  //     authPanFront: data.authPanFront?.name ?? null,
+  //     authPanBack: data.authPanBack?.name ?? null,
+  //     authAadhaarFront: data.authAadhaarFront?.name ?? null,
+  //     authAadhaarBack: data.authAadhaarBack?.name ?? null,
+  //     applicantSignatureFile: data.applicantSignatureFile?.name ?? null,
+  //     companySignatureFile: data.companySignatureFile?.name ?? null,
+  //     adminSignatureUrl: adminSignatureUrl || null,
+  //   }
 
-    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'application-details.json'
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
-    URL.revokeObjectURL(url)
-  }
+  //   const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' })
+  //   const url = URL.createObjectURL(blob)
+  //   const a = document.createElement('a')
+  //   a.href = url
+  //   a.download = 'application-details.json'
+  //   document.body.appendChild(a)
+  //   a.click()
+  //   a.remove()
+  //   URL.revokeObjectURL(url)
+  // }
 
   return (
     <div className="container">
@@ -2818,14 +2818,14 @@ export default function Home() {
               </button>
             </p>
             <p style={{ marginTop: 10 }}>
-              <button
+              {/* <button
                 type="button"
                 className="btn"
                 style={{ background: 'linear-gradient(to right, #27ae60, #2ecc71)', color: 'white' }}
                 onClick={handleDownload}
               >
                 <i className="fas fa-download"></i> Download Application Details
-              </button>
+              </button> */}
             </p>
           </div>
         )}
