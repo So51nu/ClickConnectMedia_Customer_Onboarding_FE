@@ -642,6 +642,9 @@ img, video, canvas, svg {
 .form-group {
   width: 100%;
   max-width: 100%;
+  padding: 0;          /* ✅ remove old flex padding effect */
+  margin-bottom: 0;    /* ✅ grid already gives spacing */
+
 }
 
 .form-control {
@@ -678,10 +681,15 @@ input[type="file"] {
 }
 
 /* ========== TERMS ========== */
+/* ========== TERMS ========== */
 .terms-container {
   width: 100%;
   max-width: 100%;
-  overflow: hidden;
+  max-height: 62vh;        /* ✅ full terms dikhne ke liye scroll */
+  overflow-y: auto;        /* ✅ vertical scroll ON */
+  overflow-x: hidden;      /* ✅ horizontal OFF */
+  -webkit-overflow-scrolling: touch;
+  padding-right: 10px;     /* ✅ scrollbar space */
 }
 
 .terms-section h4 {
